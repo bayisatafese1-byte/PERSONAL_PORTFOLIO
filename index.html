@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Bayisa Tafese — Full-Stack Developer and Information Systems student at Wolaita Sodo University." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bayisa Tafese | Full-Stack Developer" />
+  <meta property="og:description" content="Full-Stack Developer and Information Systems student at Wolaita Sodo University building clean, secure, and practical software." />
+  <title>Bayisa Tafese | Full-Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3EBT%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Pure CSS Theme Toggle State -->
+  <input type="checkbox" id="themeToggle" class="state-checkbox theme-checkbox" aria-label="Toggle dark mode" />
+
+  <div class="site-shell">
+    <!-- Navigation -->
+    <header class="site-header" id="top">
+      <nav class="navbar container" aria-label="Main navigation">
+        <a href="#home" class="brand">
+          <span class="brand-badge">BT</span>
+          <span class="brand-name">Bayisa Tafese</span>
+        </a>
+
+        <input type="checkbox" id="navToggle" class="state-checkbox nav-checkbox" aria-label="Toggle navigation menu" />
+        <label for="navToggle" class="nav-toggle" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#certificates" class="nav-link">Certificates</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+          <label for="themeToggle" class="theme-toggle" title="Toggle light or dark theme" aria-label="Toggle light or dark theme">
+            <span class="theme-icon-sun" aria-hidden="true">☀</span>
+            <span class="theme-icon-moon" aria-hidden="true">☾</span>
+          </label>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Home / Hero Section -->
+      <section id="home" class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="availability-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Full-Stack Developer • Wolaita Sodo University</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span class="accent-text">Bayisa Tafese</span>
+            </h1>
+            <p class="hero-subtitle">Building clean, secure, and practical software.</p>
+
+            <p class="hero-bio">
+              I am a full-stack developer and Information Systems student at Wolaita Sodo University with a strong foundation in HTML, CSS, JavaScript, Bootstrap, Python (FastAPI), PHP, and MySQL. Backed by three years of analytical and operational experience at Abyssinia Bank, I focus on building clean, secure, and practical software—including online learning platforms, digital ticketing systems, and automated Telegram bots.
+            </p>
+
+            <div class="hero-highlights">
+              <div class="highlight-chip">
+                <strong>3+ Years</strong>
+                <span>Online Work Platform Creator</span>
+              </div>
+              <div class="highlight-chip">
+                <strong>IS Student</strong>
+                <span>Wolaita Sodo University</span>
+              </div>
+              <div class="highlight-chip">
+                <strong>Full-Stack</strong>
+                <span>Web, APIs &amp; Bots</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">View My Projects</a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="profile-orbit-wrap">
+              <div class="profile-orbit-ring" aria-hidden="true"></div>
+              <div class="profile-frame">
+                <img
+                  src="assets/images/bayisa-profile.jpg"
+                  alt="Portrait of Bayisa Tafese"
+                  class="profile-image"
+                />
+              </div>
+              <div class="profile-tag">
+                <span class="mono">Developer &amp; IS Student</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Capabilities</span>
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-description">
+              Core languages and frameworks I use to design responsive interfaces, reliable backends, and practical automation tools.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-card" style="--stagger: 1;">
+              <div class="skill-card-top">
+                <div class="skill-icon skill-html" aria-hidden="true">&lt;/&gt;</div>
+                <span class="skill-badge">Frontend</span>
+              </div>
+              <h3>HTML</h3>
+              <p>Clean, semantic markup for accessible pages, structured forms, and SEO-friendly web applications.</p>
+              <div class="skill-meter" aria-label="HTML proficiency 95 percent">
+                <div class="skill-meter-fill" style="--level: 95%;"></div>
+              </div>
+            </article>
+
+            <article class="skill-card" style="--stagger: 2;">
+              <div class="skill-card-top">
+                <div class="skill-icon skill-css" aria-hidden="true">#</div>
+                <span class="skill-badge">Styling</span>
+              </div>
+              <h3>CSS</h3>
+              <p>Responsive layouts with Flexbox and CSS Grid, modern typography, custom variables, and smooth transitions.</p>
+              <div class="skill-meter" aria-label="CSS proficiency 92 percent">
+                <div class="skill-meter-fill" style="--level: 92%;"></div>
+              </div>
+            </article>
+
+            <article class="skill-card" style="--stagger: 3;">
+              <div class="skill-card-top">
+                <div class="skill-icon skill-js" aria-hidden="true">JS</div>
+                <span class="skill-badge">Interactive Web</span>
+              </div>
+              <h3>JavaScript</h3>
+              <p>Dynamic DOM interactions, client-side validation, async API integration, and modular frontend logic.</p>
+              <div class="skill-meter" aria-label="JavaScript proficiency 90 percent">
+                <div class="skill-meter-fill" style="--level: 90%;"></div>
+              </div>
+            </article>
+
+            <article class="skill-card" style="--stagger: 4;">
+              <div class="skill-card-top">
+                <div class="skill-icon skill-py" aria-hidden="true">Py</div>
+                <span class="skill-badge">Backend &amp; Bots</span>
+              </div>
+              <h3>Python</h3>
+              <p>RESTful APIs with FastAPI, backend business logic, data processing, and automated Telegram bots.</p>
+              <div class="skill-meter" aria-label="Python proficiency 88 percent">
+                <div class="skill-meter-fill" style="--level: 88%;"></div>
+              </div>
+            </article>
+
+            <article class="skill-card" style="--stagger: 5;">
+              <div class="skill-card-top">
+                <div class="skill-icon skill-cpp" aria-hidden="true">C++</div>
+                <span class="skill-badge">Programming</span>
+              </div>
+              <h3>C++</h3>
+              <p>Strong computer science fundamentals including object-oriented programming, data structures, and algorithms.</p>
+              <div class="skill-meter" aria-label="C++ proficiency 82 percent">
+                <div class="skill-meter-fill" style="--level: 82%;"></div>
+              </div>
+            </article>
+
+            <article class="skill-card" style="--stagger: 6;">
+              <div class="skill-card-top">
+                <div class="skill-icon skill-bs" aria-hidden="true">B</div>
+                <span class="skill-badge">UI Framework</span>
+              </div>
+              <h3>Bootstrap</h3>
+              <p>Rapid, mobile-first UI development using responsive grid systems, utility classes, and reusable components.</p>
+              <div class="skill-meter" aria-label="Bootstrap proficiency 90 percent">
+                <div class="skill-meter-fill" style="--level: 90%;"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="stack-strip">
+            <span class="stack-label">Also experienced with:</span>
+            <div class="stack-pills">
+              <span>FastAPI</span>
+              <span>PHP</span>
+              <span>MySQL</span>
+              <span>Telegram Bot API</span>
+              <span>REST APIs</span>
+              <span>Responsive Design</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-description">
+              Practical software solutions focused on usability, reliability, and clean architecture.
+            </p>
+          </div>
+
+          <!-- Pure CSS Filter Radios -->
+          <input type="radio" name="project-filter" id="filter-all" class="filter-radio" checked />
+          <input type="radio" name="project-filter" id="filter-web" class="filter-radio" />
+          <input type="radio" name="project-filter" id="filter-systems" class="filter-radio" />
+          <input type="radio" name="project-filter" id="filter-automation" class="filter-radio" />
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <label for="filter-all" class="filter-btn">All Projects</label>
+            <label for="filter-web" class="filter-btn">Web Platforms</label>
+            <label for="filter-systems" class="filter-btn">Systems</label>
+            <label for="filter-automation" class="filter-btn">Automation</label>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card" data-category="web" style="--stagger: 1;">
+              <div class="project-banner banner-learning">
+                <span class="project-type">Web Platform</span>
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                </div>
+              </div>
+              <div class="project-body">
+                <h3>Online Learning Platform</h3>
+                <p>
+                  A responsive e-learning web platform built to organize courses, deliver structured lessons, manage student enrollment, and track learning progress cleanly across devices.
+                </p>
+                <div class="project-tags">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>Bootstrap</span>
+                  <span>JavaScript</span>
+                  <span>PHP &amp; MySQL</span>
+                </div>
+                <div class="project-footer">
+                  <a href="#project-learning-modal" class="btn-link">View Overview &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="systems" style="--stagger: 2;">
+              <div class="project-banner banner-ticketing">
+                <span class="project-type">Digital System</span>
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                    <path d="M13 5v2" />
+                    <path d="M13 17v2" />
+                    <path d="M13 11v2" />
+                  </svg>
+                </div>
+              </div>
+              <div class="project-body">
+                <h3>Digital Ticketing System</h3>
+                <p>
+                  A secure ticketing and service workflow system supporting digital ticket issuance, unique ticket verification, status tracking, and structured operational reporting.
+                </p>
+                <div class="project-tags">
+                  <span>Python (FastAPI)</span>
+                  <span>JavaScript</span>
+                  <span>Bootstrap</span>
+                  <span>MySQL</span>
+                </div>
+                <div class="project-footer">
+                  <a href="#project-ticketing-modal" class="btn-link">View Overview &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="automation" style="--stagger: 3;">
+              <div class="project-banner banner-telegram">
+                <span class="project-type">Automation</span>
+                <div class="project-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                </div>
+              </div>
+              <div class="project-body">
+                <h3>Automated Telegram Bot</h3>
+                <p>
+                  An automated Telegram bot engineered to streamline routine user requests, deliver instant notifications, validate inputs, and connect users directly to backend services.
+                </p>
+                <div class="project-tags">
+                  <span>Python</span>
+                  <span>FastAPI</span>
+                  <span>Telegram API</span>
+                  <span>MySQL</span>
+                </div>
+                <div class="project-footer">
+                  <a href="#project-telegram-modal" class="btn-link">View Overview &rarr;</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificates Section -->
+      <section id="certificates" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Credentials</span>
+            <h2 class="section-title">Certificates</h2>
+            <p class="section-description">
+              Verified certificates documenting formal training and completion milestones.
+            </p>
+          </div>
+
+          <div class="certificates-grid">
+            <article class="cert-card" style="--stagger: 1;">
+              <div class="cert-preview">
+                <div class="cert-sheet">
+                  <div class="cert-sheet-top">
+                    <span class="cert-issuer-tag">UDACITY • Part of Accenture</span>
+                    <span class="cert-verified-badge">Verified</span>
+                  </div>
+                  <p class="cert-sheet-program">5 Million Ethiopian Coders Initiative</p>
+                  <h3 class="cert-sheet-title">Global Chapters - Ethiopia - Programming Fundamentals</h3>
+                  <div class="cert-sheet-meta">
+                    <span>Awarded to <strong>Bayisa Tafese</strong></span>
+                    <span>October 13, 2026</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cert-body">
+                <h3>Programming Fundamentals — Certificate 1</h3>
+                <p class="cert-issuer">Udacity • Global Chapters Ethiopia Program</p>
+                <p class="cert-date">Issued: October 13, 2026</p>
+                <div class="cert-actions">
+                  <a href="#cert-modal-1" class="btn btn-primary btn-sm">Preview PDF</a>
+                  <a
+                    href="assets/certificates/certificate-1.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Open File
+                  </a>
+                  <a
+                    href="https://confirm.udacity.com/lp/83521d53-e4bd-41ea-befd-1d40a574405d"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-link"
+                  >
+                    Verify Online &nearr;
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-card" style="--stagger: 2;">
+              <div class="cert-preview">
+                <div class="cert-sheet">
+                  <div class="cert-sheet-top">
+                    <span class="cert-issuer-tag">UDACITY • Part of Accenture</span>
+                    <span class="cert-verified-badge">Verified</span>
+                  </div>
+                  <p class="cert-sheet-program">5 Million Ethiopian Coders Initiative</p>
+                  <h3 class="cert-sheet-title">Global Chapters - Ethiopia - Programming Fundamentals</h3>
+                  <div class="cert-sheet-meta">
+                    <span>Awarded to <strong>Bayisa Tafese</strong></span>
+                    <span>October 13, 2026</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cert-body">
+                <h3>Programming Fundamentals — Certificate 2</h3>
+                <p class="cert-issuer">Udacity • Global Chapters Ethiopia Program</p>
+                <p class="cert-date">Issued: October 13, 2026</p>
+                <div class="cert-actions">
+                  <a href="#cert-modal-2" class="btn btn-primary btn-sm">Preview PDF</a>
+                  <a
+                    href="assets/certificates/certificate-2.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Open File
+                  </a>
+                  <a
+                    href="https://confirm.udacity.com/lp/83521d53-e4bd-41ea-befd-1d40a574405d"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-link"
+                  >
+                    Verify Online &nearr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Get In Touch</span>
+            <h2 class="section-title">Contact Me</h2>
+            <p class="section-description">
+              Available for software development projects, collaborations, and internships. Reach out directly via SMS, Telegram, or Email.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-channels">
+              <div class="contact-card">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <span class="contact-label">SMS / Phone</span>
+                  <a href="sms:0906619022" class="contact-value">0906619022</a>
+                  <div class="contact-card-actions">
+                    <a href="sms:0906619022" class="mini-action">Send SMS</a>
+                    <a href="tel:0906619022" class="mini-action">Call</a>
+                    <button type="button" class="mini-action" data-copy="0906619022">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <span class="contact-label">Telegram</span>
+                  <a href="https://t.me/bayt6" target="_blank" rel="noopener noreferrer" class="contact-value">@bayt6</a>
+                  <div class="contact-card-actions">
+                    <a href="https://t.me/bayt6" target="_blank" rel="noopener noreferrer" class="mini-action">Open Telegram</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <div class="contact-info">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:bayisatafese1@gmail.com" class="contact-value">bayisatafese1@gmail.com</a>
+                  <div class="contact-card-actions">
+                    <a href="mailto:bayisatafese1@gmail.com" class="mini-action">Send Email</a>
+                    <button type="button" class="mini-action" data-copy="bayisatafese1@gmail.com">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form
+              id="contactForm"
+              class="contact-form"
+              action="mailto:bayisatafese1@gmail.com"
+              method="post"
+              enctype="text/plain"
+            >
+              <h3>Send a Quick Message</h3>
+              <p class="form-note">Fill in your details below to open your email app addressed to Bayisa Tafese.</p>
+
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" name="Name" placeholder="e.g., Abebe Kebede" required />
+              </div>
+
+              <div class="form-group">
+                <label for="senderEmail">Your Email</label>
+                <input type="email" id="senderEmail" name="Email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="messageSubject">Subject</label>
+                <input type="text" id="messageSubject" name="Subject" placeholder="Project inquiry or collaboration" required />
+              </div>
+
+              <div class="form-group">
+                <label for="messageBody">Message</label>
+                <textarea id="messageBody" name="Message" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+              <div id="formStatus" class="form-status" hidden aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Bayisa Tafese</strong>
+          <p class="footer-sub">Full-Stack Developer &amp; Information Systems Student — Wolaita Sodo University</p>
+        </div>
+        <p class="footer-copy">&copy; 2026 Bayisa Tafese. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Pure CSS :target Certificate Modals -->
+    <div class="modal-overlay" id="cert-modal-1" role="dialog" aria-modal="true" aria-labelledby="certModal1Title">
+      <a href="#certificates" class="modal-backdrop" aria-label="Close certificate preview"></a>
+      <div class="modal-card modal-card-lg">
+        <div class="modal-header">
+          <h3 id="certModal1Title">Global Chapters - Ethiopia - Programming Fundamentals (Certificate 1)</h3>
+          <a href="#certificates" class="modal-close" aria-label="Close certificate preview">&times;</a>
+        </div>
+        <div class="modal-body modal-pdf-body">
+          <iframe title="Certificate 1 PDF preview" data-src="assets/certificates/certificate-1.pdf"></iframe>
+          <noscript>
+            <p style="padding: 20px;">JavaScript is disabled. <a href="assets/certificates/certificate-1.pdf" target="_blank" rel="noopener noreferrer">Open Certificate 1 PDF</a>.</p>
+          </noscript>
+        </div>
+        <div class="modal-footer">
+          <a href="assets/certificates/certificate-1.pdf" download="Bayisa-Tafese-Certificate-1.pdf" class="btn btn-secondary btn-sm">Download PDF</a>
+          <a href="assets/certificates/certificate-1.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open PDF in New Tab</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="cert-modal-2" role="dialog" aria-modal="true" aria-labelledby="certModal2Title">
+      <a href="#certificates" class="modal-backdrop" aria-label="Close certificate preview"></a>
+      <div class="modal-card modal-card-lg">
+        <div class="modal-header">
+          <h3 id="certModal2Title">Global Chapters - Ethiopia - Programming Fundamentals (Certificate 2)</h3>
+          <a href="#certificates" class="modal-close" aria-label="Close certificate preview">&times;</a>
+        </div>
+        <div class="modal-body modal-pdf-body">
+          <iframe title="Certificate 2 PDF preview" data-src="assets/certificates/certificate-2.pdf"></iframe>
+          <noscript>
+            <p style="padding: 20px;">JavaScript is disabled. <a href="assets/certificates/certificate-2.pdf" target="_blank" rel="noopener noreferrer">Open Certificate 2 PDF</a>.</p>
+          </noscript>
+        </div>
+        <div class="modal-footer">
+          <a href="assets/certificates/certificate-2.pdf" download="Bayisa-Tafese-Certificate-2.pdf" class="btn btn-secondary btn-sm">Download PDF</a>
+          <a href="assets/certificates/certificate-2.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open PDF in New Tab</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pure CSS :target Project Overview Modals -->
+    <div class="modal-overlay" id="project-learning-modal" role="dialog" aria-modal="true" aria-labelledby="projectLearningTitle">
+      <a href="#projects" class="modal-backdrop" aria-label="Close project details"></a>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="projectLearningTitle">Online Learning Platform</h3>
+          <a href="#projects" class="modal-close" aria-label="Close project details">&times;</a>
+        </div>
+        <div class="modal-body">
+          <p>A responsive educational web application designed to help students browse courses, follow lessons, and track progress with a clean interface.</p>
+          <ul class="modal-list">
+            <li>Responsive student dashboard and mobile-friendly course catalog built with HTML, CSS, and Bootstrap.</li>
+            <li>Structured SQL database schema in MySQL for courses, lessons, enrollments, and student progress.</li>
+            <li>Interactive client-side validation and dynamic course navigation.</li>
+          </ul>
+          <div class="project-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Bootstrap</span>
+            <span>JavaScript</span>
+            <span>PHP</span>
+            <span>MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="project-ticketing-modal" role="dialog" aria-modal="true" aria-labelledby="projectTicketingTitle">
+      <a href="#projects" class="modal-backdrop" aria-label="Close project details"></a>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="projectTicketingTitle">Digital Ticketing System</h3>
+          <a href="#projects" class="modal-close" aria-label="Close project details">&times;</a>
+        </div>
+        <div class="modal-body">
+          <p>A reliable digital ticketing workflow engineered for fast ticket generation, verification, and operational reporting.</p>
+          <ul class="modal-list">
+            <li>FastAPI backend endpoints for creating, validating, and updating ticket statuses securely.</li>
+            <li>Clean lookup and verification interface designed with operational reliability in mind.</li>
+            <li>Structured MySQL persistence to support auditability and daily summary reports.</li>
+          </ul>
+          <div class="project-tags">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>JavaScript</span>
+            <span>Bootstrap</span>
+            <span>MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="project-telegram-modal" role="dialog" aria-modal="true" aria-labelledby="projectTelegramTitle">
+      <a href="#projects" class="modal-backdrop" aria-label="Close project details"></a>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="projectTelegramTitle">Automated Telegram Bot</h3>
+          <a href="#projects" class="modal-close" aria-label="Close project details">&times;</a>
+        </div>
+        <div class="modal-body">
+          <p>An automated Python Telegram bot that handles user commands, streamlines routine requests, and delivers instant notifications.</p>
+          <ul class="modal-list">
+            <li>Automated conversational command flows for quick user self-service inside Telegram.</li>
+            <li>Real-time status notifications and webhook/API integration with backend services.</li>
+            <li>Input validation and structured error handling for dependable day-to-day operation.</li>
+          </ul>
+          <div class="project-tags">
+            <span>Python</span>
+            <span>Telegram Bot API</span>
+            <span>FastAPI</span>
+            <span>MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

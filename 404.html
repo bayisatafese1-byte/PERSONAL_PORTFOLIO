@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | Bayisa Tafese</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --teal: #0d9488;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+    .code {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="code">404 • PAGE NOT FOUND</span>
+    <h1>This page doesn't exist</h1>
+    <p>The link you opened is not available on Bayisa Tafese's portfolio. Return to the main page to explore skills, projects, and certificates.</p>
+    <a class="btn" id="homeLink" href="./">Back to Portfolio</a>
+  </main>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var parts = path.split("/").filter(Boolean);
+      var homeHref = "./";
+      if (window.location.hostname.endsWith(".github.io") && parts.length > 0) {
+        homeHref = "/" + parts[0] + "/";
+      } else if (window.location.protocol !== "file:") {
+        homeHref = "/";
+      }
+      document.getElementById("homeLink").setAttribute("href", homeHref);
+    })();
+  </script>
+</body>
+</html>
