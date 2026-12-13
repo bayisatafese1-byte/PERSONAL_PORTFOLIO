@@ -198,9 +198,10 @@ textarea {
 }
 
 .nav-link:hover,
-.nav-link:focus-visible {
+.nav-link:focus-visible,
+.nav-link.active {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.2);
   transform: translateY(-1px);
 }
 
@@ -1114,6 +1115,143 @@ textarea {
   margin-top: 10px;
 }
 
+.form-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.form-actions-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Responsive Toast Notifications */
+.toast-container {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 350;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow-lg);
+  animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toast--success {
+  border-left-color: var(--teal);
+}
+
+.toast--warning {
+  border-left-color: #f59e0b;
+}
+
+.toast-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.toast--success .toast-icon {
+  background-color: rgba(13, 148, 136, 0.14);
+  color: var(--teal);
+}
+
+.toast--warning .toast-icon {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+}
+
+.toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.toast-message {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.toast-close:hover {
+  color: var(--text-primary);
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 540px) {
+  .form-actions-secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}
+
 .contact-form {
   position: relative;
   background-color: var(--bg-surface);
@@ -1925,10 +2063,10 @@ textarea {
                 </div>
                 <div class="contact-info">
                   <span class="contact-label">SMS / Phone</span>
-                  <a href="sms:0906619022" class="contact-value">0906619022</a>
+                  <a href="sms:0906619022" class="contact-value" data-notify-title="SMS Ready" data-notify-msg="Opening SMS to 0906619022...">0906619022</a>
                   <div class="contact-card-actions">
-                    <a href="sms:0906619022" class="mini-action">Send SMS</a>
-                    <a href="tel:0906619022" class="mini-action">Call</a>
+                    <a href="sms:0906619022" class="mini-action" data-notify-title="SMS Ready" data-notify-msg="Opening SMS messaging to 0906619022...">Send SMS</a>
+                    <a href="tel:0906619022" class="mini-action" data-notify-title="Calling" data-notify-msg="Opening dialer for 0906619022...">Call</a>
                     <button type="button" class="mini-action" data-copy="0906619022">Copy</button>
                   </div>
                 </div>
@@ -1943,9 +2081,9 @@ textarea {
                 </div>
                 <div class="contact-info">
                   <span class="contact-label">Telegram</span>
-                  <a href="https://t.me/bayt6" target="_blank" rel="noopener noreferrer" class="contact-value">@bayt6</a>
+                  <a href="https://t.me/bayt6" target="_blank" rel="noopener noreferrer" class="contact-value" data-notify-title="Telegram DM" data-notify-msg="Opening Telegram chat with @bayt6...">@bayt6</a>
                   <div class="contact-card-actions">
-                    <a href="https://t.me/bayt6" target="_blank" rel="noopener noreferrer" class="mini-action">Open Telegram</a>
+                    <a href="https://t.me/bayt6" target="_blank" rel="noopener noreferrer" class="mini-action" data-notify-title="Telegram DM" data-notify-msg="Opening Telegram chat with @bayt6...">Open Telegram</a>
                   </div>
                 </div>
               </div>
@@ -1959,9 +2097,9 @@ textarea {
                 </div>
                 <div class="contact-info">
                   <span class="contact-label">Email</span>
-                  <a href="mailto:bayisatafese1@gmail.com" class="contact-value">bayisatafese1@gmail.com</a>
+                  <a href="mailto:bayisatafese1@gmail.com" class="contact-value" data-notify-title="Email Ready" data-notify-msg="Opening email draft to bayisatafese1@gmail.com...">bayisatafese1@gmail.com</a>
                   <div class="contact-card-actions">
-                    <a href="mailto:bayisatafese1@gmail.com" class="mini-action">Send Email</a>
+                    <a href="mailto:bayisatafese1@gmail.com" class="mini-action" data-notify-title="Email Ready" data-notify-msg="Opening email draft to bayisatafese1@gmail.com...">Send Email</a>
                     <button type="button" class="mini-action" data-copy="bayisatafese1@gmail.com">Copy</button>
                   </div>
                 </div>
@@ -1976,7 +2114,7 @@ textarea {
               enctype="text/plain"
             >
               <h3>Send a Quick Message</h3>
-              <p class="form-note">Fill in your details below to open your email app addressed to Bayisa Tafese.</p>
+              <p class="form-note">Write your message below and send it directly via Email, SMS, or Telegram DM.</p>
 
               <div class="form-group">
                 <label for="senderName">Your Name</label>
@@ -1998,7 +2136,13 @@ textarea {
                 <textarea id="messageBody" name="Message" rows="4" placeholder="Write your message here..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+              <div class="form-actions-grid">
+                <button type="submit" class="btn btn-primary btn-full">Send via Email</button>
+                <div class="form-actions-secondary">
+                  <button type="button" id="sendSmsBtn" class="btn btn-secondary">Send via SMS</button>
+                  <button type="button" id="sendTelegramBtn" class="btn btn-secondary">Telegram DM</button>
+                </div>
+              </div>
               <div id="formStatus" class="form-status" hidden aria-live="polite"></div>
             </form>
           </div>
@@ -2134,17 +2278,88 @@ textarea {
       </div>
     </div>
   </div>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
   <script>
 (function () {
   "use strict";
 
+  var PHONE_NUMBER = "0906619022";
+  var EMAIL_ADDRESS = "bayisatafese1@gmail.com";
+  var TELEGRAM_URL = "https://t.me/bayt6";
+
   var themeToggle = document.getElementById("themeToggle");
   var navToggle = document.getElementById("navToggle");
+  var navbar = document.querySelector(".navbar");
   var navLinks = document.querySelectorAll(".nav-link");
+  var sections = document.querySelectorAll("main section[id]");
   var contactForm = document.getElementById("contactForm");
+  var sendSmsBtn = document.getElementById("sendSmsBtn");
+  var sendTelegramBtn = document.getElementById("sendTelegramBtn");
   var formStatus = document.getElementById("formStatus");
+  var toastContainer = document.getElementById("toastContainer");
 
-  // Restore saved theme preference
+  // Responsive Toast Notification System
+  function showToast(title, message, variant) {
+    if (!toastContainer) return;
+
+    // Limit visible stack so mobile viewports never overflow
+    while (toastContainer.children.length >= 3) {
+      toastContainer.removeChild(toastContainer.firstElementChild);
+    }
+
+    var toast = document.createElement("div");
+    toast.className = "toast" + (variant ? " toast--" + variant : "");
+    toast.setAttribute("role", "status");
+
+    var iconSymbol = variant === "success" ? "✓" : variant === "warning" ? "!" : "ℹ";
+
+    var icon = document.createElement("span");
+    icon.className = "toast-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = iconSymbol;
+
+    var body = document.createElement("div");
+    body.className = "toast-body";
+
+    var titleEl = document.createElement("strong");
+    titleEl.className = "toast-title";
+    titleEl.textContent = title;
+
+    var msgEl = document.createElement("span");
+    msgEl.className = "toast-message";
+    msgEl.textContent = message;
+
+    body.appendChild(titleEl);
+    body.appendChild(msgEl);
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "toast-close";
+    closeBtn.setAttribute("aria-label", "Dismiss notification");
+    closeBtn.textContent = "×";
+
+    toast.appendChild(icon);
+    toast.appendChild(body);
+    toast.appendChild(closeBtn);
+    toastContainer.appendChild(toast);
+
+    var removed = false;
+    function dismiss() {
+      if (removed) return;
+      removed = true;
+      toast.classList.add("is-leaving");
+      setTimeout(function () {
+        if (toast.parentNode) {
+          toast.parentNode.removeChild(toast);
+        }
+      }, 220);
+    }
+
+    closeBtn.addEventListener("click", dismiss);
+    setTimeout(dismiss, 4500);
+  }
+
+  // Restore saved theme preference & notify on toggle
   try {
     var savedTheme = localStorage.getItem("bayisa-portfolio-theme");
     if (themeToggle && savedTheme === "dark") {
@@ -2152,26 +2367,72 @@ textarea {
     }
     if (themeToggle) {
       themeToggle.addEventListener("change", function () {
+        var mode = themeToggle.checked ? "dark" : "light";
         try {
-          localStorage.setItem(
-            "bayisa-portfolio-theme",
-            themeToggle.checked ? "dark" : "light"
-          );
+          localStorage.setItem("bayisa-portfolio-theme", mode);
         } catch (err) {
           // Ignore storage restrictions
         }
+        showToast(
+          "Theme Updated",
+          mode === "dark" ? "Dark mode enabled." : "Light mode enabled.",
+          "success"
+        );
       });
     }
   } catch (err) {
     // Ignore storage restrictions
   }
 
-  // Close mobile menu when a navigation link is clicked
-  if (navToggle && navLinks.length) {
+  // Responsive mobile navigation: close on link click, outside click, or Escape
+  if (navToggle) {
     navLinks.forEach(function (link) {
       link.addEventListener("click", function () {
         navToggle.checked = false;
       });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!navToggle.checked || !navbar) return;
+      if (!navbar.contains(event.target)) {
+        navToggle.checked = false;
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 720 && navToggle.checked) {
+        navToggle.checked = false;
+      }
+    });
+  }
+
+  // Active navigation link highlight on scroll (Responsive Scroll Spy)
+  if ("IntersectionObserver" in window && sections.length && navLinks.length) {
+    var linkById = {};
+    navLinks.forEach(function (link) {
+      var href = link.getAttribute("href");
+      if (href && href.charAt(0) === "#") {
+        linkById[href.slice(1)] = link;
+      }
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var activeLink = linkById[entry.target.id];
+          if (!activeLink) return;
+          navLinks.forEach(function (item) {
+            item.classList.remove("active");
+          });
+          activeLink.classList.add("active");
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sections.forEach(function (sec) {
+      observer.observe(sec);
     });
   }
 
@@ -2200,9 +2461,12 @@ textarea {
     loadModalPdf(window.location.hash);
   }
 
-  // Close open :target modal with Escape key
+  // Close open :target modal or mobile menu with Escape key
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
+    if (navToggle && navToggle.checked) {
+      navToggle.checked = false;
+    }
     if (window.location.hash.indexOf("#cert-modal-") === 0) {
       window.location.hash = "#certificates";
     } else if (window.location.hash.indexOf("#project-") === 0) {
@@ -2210,71 +2474,213 @@ textarea {
     }
   });
 
-  // Copy helper for contact cards and contact form fallback
-  function copyText(text, button, defaultLabel) {
+  // Safe clipboard helper
+  function copyText(text, onSuccess) {
     if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      return;
+      return Promise.reject(new Error("Clipboard unavailable"));
     }
-    navigator.clipboard.writeText(text).then(function () {
-      button.textContent = "Copied!";
-      button.classList.add("is-copied");
-      setTimeout(function () {
-        button.textContent = defaultLabel;
-        button.classList.remove("is-copied");
-      }, 1800);
-    }).catch(function () {
-      // Clipboard write declined
+    return navigator.clipboard.writeText(text).then(function () {
+      if (typeof onSuccess === "function") {
+        onSuccess();
+      }
     });
   }
 
+  // Copy buttons on contact cards
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     var defaultLabel = btn.textContent.trim();
     btn.addEventListener("click", function () {
-      copyText(btn.getAttribute("data-copy"), btn, defaultLabel);
+      var value = btn.getAttribute("data-copy");
+      copyText(value, function () {
+        btn.textContent = "Copied!";
+        btn.classList.add("is-copied");
+        showToast("Copied to Clipboard", value + " is ready to paste.", "success");
+        setTimeout(function () {
+          btn.textContent = defaultLabel;
+          btn.classList.remove("is-copied");
+        }, 1800);
+      }).catch(function () {
+        showToast("Copy Not Supported", "Please copy manually: " + value, "warning");
+      });
     });
   });
 
-  // Enhanced static-host contact form (clean mailto + copy fallback)
-  if (contactForm && formStatus) {
+  // Notifications when clicking SMS, Call, Telegram DM, or Email links directly
+  document.querySelectorAll("[data-notify-title]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      showToast(
+        el.getAttribute("data-notify-title"),
+        el.getAttribute("data-notify-msg") || "Opening contact app...",
+        "success"
+      );
+    });
+  });
+
+  // Read and validate contact form inputs
+  function getFormDraft(requireEmail) {
+    var nameEl = document.getElementById("senderName");
+    var emailEl = document.getElementById("senderEmail");
+    var subjectEl = document.getElementById("messageSubject");
+    var bodyEl = document.getElementById("messageBody");
+
+    var name = (nameEl && nameEl.value ? nameEl.value : "").trim();
+    var email = (emailEl && emailEl.value ? emailEl.value : "").trim();
+    var subject = (subjectEl && subjectEl.value ? subjectEl.value : "").trim();
+    var body = (bodyEl && bodyEl.value ? bodyEl.value : "").trim();
+
+    if (!name || !body || (requireEmail && (!email || !subject))) {
+      if (contactForm && typeof contactForm.reportValidity === "function") {
+        contactForm.reportValidity();
+      }
+      showToast(
+        "Complete Your Message",
+        requireEmail
+          ? "Please fill in your name, email, subject, and message."
+          : "Please enter at least your name and message before sending.",
+        "warning"
+      );
+      return null;
+    }
+
+    return {
+      name: name,
+      email: email,
+      subject: subject || "Portfolio Inquiry from " + name,
+      body: body
+    };
+  }
+
+  function renderStatus(messageHtml, fullDraftText, retryHref, retryLabel) {
+    if (!formStatus) return;
+    formStatus.hidden = false;
+    formStatus.innerHTML =
+      "<p>" + messageHtml + "</p>" +
+      '<div class="form-status-actions">' +
+      (retryHref
+        ? '<a class="mini-action" href="' + retryHref + '"' +
+          (retryHref.indexOf("http") === 0 ? ' target="_blank" rel="noopener noreferrer"' : "") +
+          ">" + retryLabel + "</a>"
+        : "") +
+      '<button type="button" class="mini-action" id="copyDraftBtn">Copy Message</button>' +
+      "</div>";
+
+    var copyDraftBtn = document.getElementById("copyDraftBtn");
+    if (copyDraftBtn) {
+      copyDraftBtn.addEventListener("click", function () {
+        copyText(fullDraftText, function () {
+          copyDraftBtn.textContent = "Copied!";
+          copyDraftBtn.classList.add("is-copied");
+          showToast("Message Copied", "Your message is copied to the clipboard.", "success");
+          setTimeout(function () {
+            copyDraftBtn.textContent = "Copy Message";
+            copyDraftBtn.classList.remove("is-copied");
+          }, 1800);
+        }).catch(function () {
+          showToast("Copy Failed", "Select and copy your message manually.", "warning");
+        });
+      });
+    }
+  }
+
+  // 1) Direct Email Submission
+  if (contactForm) {
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
-
-      var name = (document.getElementById("senderName").value || "").trim();
-      var email = (document.getElementById("senderEmail").value || "").trim();
-      var subject = (document.getElementById("messageSubject").value || "").trim();
-      var body = (document.getElementById("messageBody").value || "").trim();
-
-      if (!name || !email || !subject || !body) {
-        return;
-      }
+      var draft = getFormDraft(true);
+      if (!draft) return;
 
       var formattedBody =
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n\n" +
-        body;
+        "Name: " + draft.name + "\n" +
+        "Email: " + draft.email + "\n\n" +
+        draft.body;
 
       var mailtoHref =
-        "mailto:bayisatafese1@gmail.com?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(formattedBody);
+        "mailto:" + EMAIL_ADDRESS +
+        "?subject=" + encodeURIComponent(draft.subject) +
+        "&body=" + encodeURIComponent(formattedBody);
 
-      formStatus.hidden = false;
-      formStatus.innerHTML =
-        '<p>Opening your email app addressed to <strong>bayisatafese1@gmail.com</strong>. If no app opens, copy your message below or reach out on <a href="https://t.me/bayt6" target="_blank" rel="noopener noreferrer">Telegram (@bayt6)</a>.</p>' +
-        '<div class="form-status-actions">' +
-        '<a class="mini-action" href="' + mailtoHref + '">Open Email App Again</a>' +
-        '<button type="button" class="mini-action" id="copyDraftBtn">Copy Message</button>' +
-        "</div>";
+      showToast(
+        "Email Notification Sent",
+        "Opening your email app to message " + EMAIL_ADDRESS + ".",
+        "success"
+      );
 
-      var copyDraftBtn = document.getElementById("copyDraftBtn");
-      if (copyDraftBtn) {
-        copyDraftBtn.addEventListener("click", function () {
-          copyText("Subject: " + subject + "\n\n" + formattedBody, copyDraftBtn, "Copy Message");
-        });
-      }
+      renderStatus(
+        "Opening your email app addressed to <strong>" + EMAIL_ADDRESS + '</strong>. If no app opens, copy your message below or message on <a href="' + TELEGRAM_URL + '" target="_blank" rel="noopener noreferrer">Telegram (@bayt6)</a>.',
+        "To: " + EMAIL_ADDRESS + "\nSubject: " + draft.subject + "\n\n" + formattedBody,
+        mailtoHref,
+        "Open Email App Again"
+      );
 
       window.location.href = mailtoHref;
+    });
+  }
+
+  // 2) Direct SMS Text Submission
+  if (sendSmsBtn) {
+    sendSmsBtn.addEventListener("click", function () {
+      var draft = getFormDraft(false);
+      if (!draft) return;
+
+      var smsText =
+        "Hi Bayisa, I am " + draft.name +
+        (draft.email ? " (" + draft.email + ")" : "") +
+        ". " + (draft.subject ? "[" + draft.subject + "] " : "") +
+        draft.body;
+
+      var smsHref = "sms:" + PHONE_NUMBER + "?body=" + encodeURIComponent(smsText);
+
+      showToast(
+        "SMS Notification Ready",
+        "Opening SMS text message to " + PHONE_NUMBER + ".",
+        "success"
+      );
+
+      renderStatus(
+        "Opening your SMS app to text <strong>" + PHONE_NUMBER + "</strong>. On desktop without SMS, copy your message below.",
+        smsText,
+        smsHref,
+        "Open SMS App Again"
+      );
+
+      window.location.href = smsHref;
+    });
+  }
+
+  // 3) Direct Telegram DM Submission
+  if (sendTelegramBtn) {
+    sendTelegramBtn.addEventListener("click", function () {
+      var draft = getFormDraft(false);
+      if (!draft) return;
+
+      var dmText =
+        "Hi Bayisa! Name: " + draft.name +
+        (draft.email ? " | Email: " + draft.email : "") +
+        "\nSubject: " + draft.subject +
+        "\n\n" + draft.body;
+
+      copyText(dmText, function () {
+        showToast(
+          "Telegram DM Ready",
+          "Message copied! Paste and send directly to @bayt6 on Telegram.",
+          "success"
+        );
+      }).catch(function () {
+        showToast(
+          "Opening Telegram DM",
+          "Opening @bayt6 on Telegram. Use Copy Message if needed.",
+          "success"
+        );
+      });
+
+      renderStatus(
+        "Opening Telegram DM with <strong>@bayt6</strong>. Your message is copied so you can paste and send immediately.",
+        dmText,
+        TELEGRAM_URL,
+        "Open Telegram (@bayt6)"
+      );
+
+      window.open(TELEGRAM_URL, "_blank", "noopener,noreferrer");
     });
   }
 })();
